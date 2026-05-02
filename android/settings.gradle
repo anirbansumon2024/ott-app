@@ -18,8 +18,10 @@ pluginManagement {
 
 plugins {
     id "dev.flutter.flutter-plugin-loader" version "1.0.0"
-    id "com.android.application" version "7.3.0" apply false
-    id "org.jetbrains.kotlin.android" version "1.7.10" apply false
+    // AGP ভার্সন বাড়িয়ে ৭.৪.২ করা হয়েছে যা গ্র্যাডল ৭.৬.৩ এর সাথে সামঞ্জস্যপূর্ণ
+    id "com.android.application" version "7.4.2" apply false
+    // কোটলিন ভার্সন ১.৮.১০ করা হয়েছে যা আপনার এররটি ফিক্স করবে
+    id "org.jetbrains.kotlin.android" version "1.8.10" apply false
 }
 
 include ":app"
