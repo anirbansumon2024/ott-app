@@ -3,7 +3,7 @@ name: Flutter Android Build
 on:
   push:
     branches:
-      - main  # আপনার মেইন ব্রাঞ্চের নাম অনুযায়ী পরিবর্তন করতে পারেন
+      - main  # আপনার মেইন ব্রাঞ্চের নাম অনুযায়ী পরিবর্তন করুন
   workflow_dispatch: # ম্যানুয়ালি বিল্ড রান করার অপশন
 
 jobs:
@@ -18,23 +18,28 @@ jobs:
         uses: actions/setup-java@v3
         with:
           distribution: 'zulu'
-          java-version: '17'
+          java-version: '17' # নতুন গ্র্যাডল ও কোটলিনের জন্য জাভা ১৭ সবথেকে ভালো
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.x' # অথবা আপনার নির্দিষ্ট ভার্সন
           channel: 'stable'
           cache: true
 
-      - name: Get dependencies
-        run: flutter pub get
+      - name: Fix Gradle Permissions
+        run: chmod +x android/gradlew # লিনাক্স সার্ভারে বিল্ড করার জন্য এটি বাধ্যতামূলক
+
+      - name: Clean and Get Dependencies
+        run: |
+          flutter clean
+          flutter pub get
 
       - name: Build APK
-        run: flutter build apk --release
+        # অনেক সময় আইকন ফন্ট নিয়ে এরর দেয়, তাই --no-tree-shake-icons যোগ করা হয়েছে
+        run: flutter build apk --release --no-tree-shake-icons
 
-      - name: Upload APK
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: release-apk
+          name: OTTking-Release-APK
           path: build/app/outputs/flutter-apk/app-release.apk
