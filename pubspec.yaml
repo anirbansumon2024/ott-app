@@ -1,4 +1,4 @@
-name: OTTking app
+name: ottking_app  # সব ছোট হাতের অক্ষর এবং স্পেসের বদলে আন্ডারস্কোর (_)
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
